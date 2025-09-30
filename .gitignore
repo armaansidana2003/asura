@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+
+# Docker
+# Ignore the persistent data volumes
+research_data/
+ollama_data/
+
+# Editor/OS specific
+.idea/
+.vscode/
+*.DS_Store

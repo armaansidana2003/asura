@@ -1,0 +1,50 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # This new volume will persist all user-generated research data
+      - asura_research_data:/app/research_data
+    depends_on:
+      - ollama
+    environment:
+      # Pointing to the internal Docker service name for Ollama
+      - OLLAMA_HOST=ollama:11434
+      # Tell the app where the persistent data directory is
+      - RESEARCH_DATA_DIR=/app/research_data
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # This entrypoint script is a huge UX improvement.
+    # It starts the Ollama server, waits a few seconds for it to initialize,
+    # then automatically pulls the required AI model so the user doesn't have to.
+    entrypoint: >
+      bash -c "ollama serve &
+               echo 'Starting Ollama server...';
+               sleep 15 &&
+               echo 'Pulling AI model (codellama:7b)... This may take a while on first run.';
+               ollama pull codellama:7b &&
+               echo 'Model pulled successfully. Asura is ready.' &&
+               wait"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all # Use 'all' for more flexibility
+              capabilities: [ gpu ]
+
+# Define the named volumes at the top level
+volumes:
+  ollama_data:
+  asura_research_data:

@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asura - Intelligent Research Assistant</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --accent-color: #8b5cf6;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --border-color: #e2e8f0;
+            --border-light: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-tertiary: #94a3b8;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            height: 100vh;
+            background: var(--bg-primary);
+        }
+
+        /* Brand Header */
+        .brand-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-light);
+            background: var(--bg-primary);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .brand-tagline {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 380px;
+            background: var(--bg-primary);
+            border-right: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 20px 20px;
+        }
+
+        .section {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .sidebar-content .section:first-child {
+            margin-top: 20px;
+        }
+
+        .section:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .section-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--border-color);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent-color), #a855f7);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-sm {
+            padding: 8px 12px;
+            font-size: 12px;
+            border-radius: var(--radius-sm);
+            width: auto;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            gap: 12px;
+        }
+
+        .quick-action-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .quick-action-btn:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary-light);
+            transform: translateX(4px);
+        }
+
+        .action-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+
+        .action-text {
+            flex: 1;
+        }
+
+        .action-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .action-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Research Panel */
+        .search-box {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            background: var(--bg-primary);
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+        }
+
+        .paper-results {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .paper-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .paper-card:hover {
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        .paper-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            color: var(--text-primary);
+        }
+
+        .paper-authors {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .paper-abstract {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .paper-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .paper-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        /* Main Editor Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-primary);
+        }
+
+        .editor-container {
+            flex: 1;
+            display: flex;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .editor-panel,
+        .preview-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editor-panel {
+            border-right: 1px solid var(--border-light);
+        }
+
+        .panel-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-light);
+            background: var(--bg-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .panel-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .editor {
+            flex: 1;
+            padding: 24px;
+            background: var(--bg-primary);
+        }
+
+        #latex-input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            resize: none;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+        }
+
+        #pdf-viewer {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Loading Animations */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            backdrop-filter: blur(8px);
+        }
+
+        .loading-content {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+        }
+
+        .loading-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .loading-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .loading-subtext {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 4px;
+            background: var(--border-light);
+            border-radius: 2px;
+            margin: 20px auto;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        /* Success Animation */
+        .success-checkmark {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            background: var(--success-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            animation: scaleIn 0.3s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        /* Chat Progress */
+        .chat-progress {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            margin: 8px 0;
+        }
+
+        .chat-typing {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text-tertiary);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+
+            0%,
+            60%,
+            100% {
+                transform: translateY(0);
+            }
+
+            30% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .progress-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-left: auto;
+        }
+
+        /* Library Items */
+        .library-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .library-item:hover {
+            border-color: var(--primary-light);
+            background: var(--bg-secondary);
+        }
+
+        .library-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-color);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .library-content {
+            flex: 1;
+            min-width: 0;
+            /* Prevents text overflow issues */
+            cursor: pointer;
+        }
+
+        .library-title {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .library-authors {
+            font-size: 11px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Image Management */
+        #image-uploader {
+            border: 2px dashed var(--border-color);
+            padding: 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: var(--radius-md);
+            background: var(--bg-secondary);
+            transition: var(--transition);
+            margin-bottom: 12px;
+        }
+
+        #image-uploader:hover {
+            border-color: var(--primary-color);
+            background: var(--bg-tertiary);
+        }
+
+        #image-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+
+        .image-asset,
+        .placeholder-slot {
+            display: flex;
+            align-items: center;
+            background: var(--bg-secondary);
+            padding: 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .image-asset:hover,
+        .placeholder-slot:hover {
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .image-asset {
+            cursor: grab;
+        }
+
+        .placeholder-slot.drag-over {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+
+        .thumbnail {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            margin-right: 12px;
+            pointer-events: none;
+            border: 1px solid var(--border-light);
+        }
+
+        .filename {
+            font-size: 14px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex-grow: 1;
+            pointer-events: none;
+            color: var(--text-primary);
+        }
+
+        .placeholder-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            width: 120px;
+            pointer-events: none;
+            font-weight: 500;
+        }
+
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            width: 700px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .modal-close-btn {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text-secondary);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .modal-close-btn:hover {
+            color: var(--text-primary);
+        }
+
+        #modal-placeholder-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+        }
+
+        .size-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .size-control label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .size-control input {
+            width: 60px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 6px 8px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .size-control input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        #image-tooltip {
+            position: fixed;
+            display: none;
+            padding: 8px;
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            z-index: 2000;
+            pointer-events: none;
+            box-shadow: var(--shadow-lg);
+        }
+
+        #image-tooltip img {
+            max-width: 200px;
+            max-height: 200px;
+            display: block;
+            border-radius: var(--radius-sm);
+        }
+
+        #progress-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 10;
+            backdrop-filter: blur(4px);
+        }
+
+        #progress-bar-container {
+            width: 80%;
+            height: 8px;
+            background: var(--border-light);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transition: width 0.5s ease-out;
+            border-radius: 4px;
+        }
+
+        #progress-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .delete-btn {
+            background: var(--error-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 8px;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+            transform: scale(1.1);
+        }
+
+        .image-counter {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .image-management-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .clear-all-btn {
+            background: transparent;
+            color: var(--error-color);
+            border: 1px solid var(--error-color);
+            padding: 6px 12px;
+            font-size: 12px;
+            width: auto;
+            margin-top: 0;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .clear-all-btn:hover {
+            background: var(--error-color);
+            color: white;
+        }
+
+        .caption-control {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .caption-control label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .caption-control input {
+            width: 100%;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 8px 10px;
+            font-size: 12px;
+        }
+
+        .caption-control input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+
+        .caption-hint {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            font-style: italic;
+        }
+
+        .placeholder-slot-content {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .placeholder-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-left: auto;
+            align-items: flex-end;
+        }
+
+        .control-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* AI Guardian Styles */
+        #ai-guardian {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            width: 500px;
+            max-width: 90vw;
+            max-height: 80vh;
+            z-index: 2000;
+            display: none;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .guardian-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 15px;
+        }
+
+        .guardian-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .guardian-title {
+            color: var(--primary-color);
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .guardian-explanation {
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: var(--radius-md);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text-primary);
+        }
+
+        .guardian-suggestion {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: var(--radius-md);
+            padding: 15px;
+            margin-bottom: 25px;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+            position: relative;
+            color: var(--text-primary);
+        }
+
+        .suggestion-label {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: var(--success-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .guardian-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .guardian-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .guardian-btn.primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .guardian-btn.primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .guardian-btn.secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .guardian-btn.secondary:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .guardian-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            display: none;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Alchemist Styles */
+        #command-palette {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            max-width: 90vw;
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            z-index: 3000;
+            display: none;
+            overflow: hidden;
+        }
+
+        #command-palette.active {
+            display: block;
+        }
+
+        .command-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-light);
+            background: var(--bg-secondary);
+        }
+
+        .command-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 18px;
+            font-family: 'Fira Code', monospace;
+            outline: none;
+        }
+
+        .command-suggestions {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .command-suggestion {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .command-suggestion:hover {
+            background: var(--bg-secondary);
+        }
+
+        .command-suggestion.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .command-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            color: white;
+        }
+
+        .command-suggestion.active .command-icon {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .command-info {
+            flex: 1;
+        }
+
+        .command-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .command-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .command-suggestion.active .command-desc {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        #alchemist-generator {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            max-width: 90vw;
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            z-index: 3001;
+            display: none;
+            box-shadow: var(--shadow-lg);
+        }
+
+        #alchemist-generator.active {
+            display: block;
+        }
+
+        .generator-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 15px;
+        }
+
+        .generator-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .generator-title {
+            color: var(--primary-color);
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .generator-prompt {
+            width: 100%;
+            height: 120px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            color: var(--text-primary);
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            resize: vertical;
+            margin-bottom: 20px;
+        }
+
+        .generator-prompt:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+
+        .generator-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .generator-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .generator-btn.primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .generator-btn.primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .generator-btn.secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .generator-btn.secondary:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .generator-loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .generator-loading.active {
+            display: block;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border-light);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .alchemist-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2999;
+            display: none;
+            backdrop-filter: blur(4px);
+        }
+
+        .alchemist-overlay.active {
+            display: block;
+        }
+
+
+        /* Paper Chat Modal */
+        .paper-chat-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            max-width: 90vw;
+            height: 500px;
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--radius-lg);
+            z-index: 3002;
+            display: none;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .paper-chat-modal.active {
+            display: flex;
+        }
+
+        .chat-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-secondary);
+        }
+
+        .chat-title {
+            color: var(--primary-color);
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chat-close:hover {
+            color: var(--text-primary);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: var(--bg-primary);
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            max-width: 80%;
+            line-height: 1.4;
+        }
+
+        .chat-message.user {
+            background: var(--primary-color);
+            color: white;
+            margin-left: auto;
+        }
+
+        .chat-message.assistant {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+        }
+
+        .chat-input-container {
+            padding: 15px 20px;
+            border-top: 1px solid var(--border-light);
+            background: white;
+        }
+
+        .chat-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-tertiary);
+        }
+    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="brand-header">
+                <div class="brand-logo">
+                    <div class="logo-icon">A</div>
+                    <div>
+                        <div>Asura</div>
+                        <div class="brand-tagline">Intelligent Research Assistant</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Quick Actions -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon">⚡</div>
+                        <div class="section-title">Quick Actions</div>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-primary" onclick="sendToBackend()">
+                            <span>📄</span>
+                            Compile Document
+                        </button>
+                        <div class="quick-action-btn" onclick="showCommandPalette()">
+                            <div class="action-icon">⚗️</div>
+                            <div class="action-text">
+                                <div class="action-title">The Alchemist</div>
+                                <div class="action-desc">AI-powered LaTeX generation</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research Papers -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon">🔍</div>
+                        <div class="section-title">Research Papers</div>
+                    </div>
+
+                    <div class="search-box">
+                        <div class="search-icon">🔍</div>
+                        <input type="text" id="research-search-input" class="search-input"
+                            placeholder="Search 50M+ academic papers...">
+                    </div>
+
+                    <div class="paper-results" id="paper-results">
+                        <!-- Search results will appear here -->
+                    </div>
+
+                    <div id="pdf-upload-zone" class="quick-action-btn" style="margin-top: 12px;">
+                        <div class="action-icon">📥</div>
+                        <div class="action-text">
+                            <div class="action-title">Upload PDF</div>
+                            <div class="action-desc">Add your own research papers</div>
+                        </div>
+                    </div>
+                    <input type="file" id="pdf-upload-input" hidden accept=".pdf">
+                </div>
+
+                <!-- My Library -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon">📚</div>
+                        <div class="section-title">My Library</div>
+                        <div class="library-count" id="library-count"
+                            style="margin-left: auto; font-size: 12px; color: var(--text-secondary);">0 papers</div>
+                    </div>
+                    <div class="library-papers" id="library-papers">
+                        <!-- Library papers will appear here -->
+                    </div>
+                </div>
+
+                <!-- Research Compilation -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon">📝</div>
+                        <div class="section-title">Research Compilation</div>
+                    </div>
+                    <textarea id="research-prompt" class="search-input"
+                        style="height: 80px; margin-bottom: 12px; padding: 12px 16px;"
+                        placeholder="Describe what you want to research and compile..."></textarea>
+
+                    <!-- Research Compilation Progress -->
+                    <div class="chat-progress" id="research-progress" style="margin-bottom: 12px;">
+                        <div class="chat-typing">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                        <div>Generating research document...</div>
+                        <div class="progress-time" id="research-time">~15s</div>
+                    </div>
+
+                    <button class="btn btn-accent" onclick="generateResearchCompilation()">
+                        <span>✨</span>
+                        Generate Research Document
+                    </button>
+                </div>
+
+                <!-- Image Assets Section -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon">🖼️</div>
+                        <div class="section-title">Image Assets</div>
+                    </div>
+                    <div class="image-management-header">
+                        <button class="clear-all-btn" onclick="clearAllImages()" style="display: none;"
+                            id="clear-all-btn">Clear All</button>
+                    </div>
+                    <input type="file" id="image-input" multiple hidden onchange="handleFiles(this.files)">
+                    <div id="image-uploader" onclick="document.getElementById('image-input').click()">
+                        📁 Click or Drop Images
+                    </div>
+                    <div class="image-counter" id="image-counter">No images uploaded</div>
+                    <div id="image-list"></div>
+                    <button class="btn btn-secondary" onclick="insertPlaceholder()" style="margin-top: 12px;">
+                        <span>➕</span>
+                        Insert Image Placeholder
+                    </button>
+                </div>
+
+                <!-- Mappings Section -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon">🔗</div>
+                        <div class="section-title">Image Mappings</div>
+                    </div>
+                    <button id="manage-mappings-btn" class="btn btn-secondary" onclick="openMappingsModal()">
+                        <span>⚙️</span>
+                        Manage Mappings (0)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="editor-container">
+                <!-- Editor Panel -->
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">LaTeX Editor</div>
+                        <div class="panel-actions">
+                            <button class="btn btn-secondary btn-sm" onclick="insertPlaceholder()">Add Image</button>
+                            <button class="btn btn-primary btn-sm" onclick="sendToBackend()">Compile</button>
+                        </div>
+                    </div>
+                    <div class="editor">
+                        <textarea id="latex-input" oninput="updateMappingsAndUI()"
+                            onmousemove="handleEditorMouseMove(event)" onmouseleave="hideTooltip()"
+                            onclick="handleEditorClick(event)"
+                            placeholder="Use %%IMAGE1%%, %%IMAGE2%%... or press Ctrl+K for AI assistance"></textarea>
+                    </div>
+                </div>
+
+                <!-- Preview Panel -->
+                <div class="preview-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">PDF Preview</div>
+                    </div>
+                    <iframe id="pdf-viewer" title="PDF Preview"></iframe>
+                    <div id="progress-overlay">
+                        <div id="progress-bar-container">
+                            <div id="progress-bar"></div>
+                        </div>
+                        <div id="progress-text">Compiling... Estimated time remaining: 15s</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-logo">A</div>
+            <div class="loading-text" id="loading-text">Fetching Research Papers</div>
+            <div class="loading-subtext" id="loading-subtext">Searching through 50M+ academic papers...</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Animation -->
+    <div class="loading-overlay" id="success-overlay">
+        <div class="loading-content">
+            <div class="success-checkmark">✓</div>
+            <div class="loading-text" id="success-text">Paper Added to Library</div>
+            <div class="loading-subtext">Successfully imported research paper</div>
+        </div>
+    </div>
+
+    <!-- Existing Modals -->
+    <div id="mappings-modal" class="modal-overlay" onclick="closeOnOverlayClick(event)">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 style="color: var(--text-primary);">Placeholder Mappings</h2>
+                <button class="modal-close-btn" onclick="closeMappingsModal()">&times;</button>
+            </div>
+            <div id="modal-placeholder-list"></div>
+        </div>
+    </div>
+    <div id="image-tooltip"><img id="tooltip-img" src="" alt="Image Preview"></div>
+
+    <!-- AI Guardian Modal -->
+    <div id="ai-guardian-overlay" class="guardian-overlay"></div>
+    <div id="ai-guardian">
+        <div class="guardian-header">
+            <div class="guardian-icon">AI</div>
+            <h2 class="guardian-title">AI Guardian</h2>
+        </div>
+
+        <div class="guardian-explanation" id="guardian-explanation">
+            <!-- AI explanation will go here -->
+        </div>
+
+        <div class="guardian-suggestion">
+            <div class="suggestion-label">Suggested Fix</div>
+            <pre id="guardian-suggestion"><!-- AI suggestion will go here --></pre>
+        </div>
+
+        <div class="guardian-actions">
+            <button class="guardian-btn secondary" onclick="hideAIGuardian()">Dismiss</button>
+            <button class="guardian-btn primary" onclick="applyAIFix()">Apply Fix</button>
+        </div>
+    </div>
+
+
+    <!-- Alchemist Command Palette -->
+    <div id="alchemist-overlay" class="alchemist-overlay"
+        onclick="hideCommandPalette(); hideAlchemistGenerator(); closePaperChat();"></div>
+
+    <div id="command-palette">
+        <div class="command-header">
+            <input type="text" id="command-input" class="command-input"
+                placeholder="Type a command (e.g., /table, /equation, /diagram)..." autocomplete="off">
+        </div>
+        <div class="command-suggestions" id="command-suggestions">
+            <!-- Suggestions will be populated dynamically -->
+        </div>
+    </div>
+
+    <!-- Alchemist Generator Modal -->
+    <div id="alchemist-generator">
+        <div class="generator-header">
+            <div class="generator-icon">⚗️</div>
+            <h2 class="generator-title" id="generator-title">The Alchemist</h2>
+        </div>
+
+        <div id="generator-prompt-container">
+            <textarea id="generator-prompt" class="generator-prompt"
+                placeholder="Describe what you want to create..."></textarea>
+
+            <div class="generator-actions">
+                <button class="generator-btn secondary" onclick="hideAlchemistGenerator()">Cancel</button>
+                <button class="generator-btn primary" onclick="generateWithAlchemist()">Generate</button>
+            </div>
+        </div>
+
+        <div id="generator-loading" class="generator-loading">
+            <div class="loading-spinner"></div>
+            <div>Transmuting your description into LaTeX magic...</div>
+        </div>
+    </div>
+
+    <!-- Paper Chat Modal -->
+    <div id="paper-chat-modal" class="paper-chat-modal">
+        <div class="chat-header">
+            <div class="chat-title" id="chat-paper-title">Chat with Paper</div>
+            <button class="chat-close" onclick="closePaperChat()">&times;</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <!-- Chat messages will appear here -->
+        </div>
+        <!-- Chat Progress -->
+        <div class="chat-progress" id="chat-progress" style="margin: 0 20px 10px;">
+            <div class="chat-typing">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+            <div>Analyzing paper content...</div>
+            <div class="progress-time" id="chat-time">~10s</div>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" id="chat-input" class="chat-input" placeholder="Ask a question about this paper..."
+                onkeypress="handleChatKeypress(event)">
+        </div>
+    </div>
+
+    <script>
+        // State management
+        const defaultLatex = `\\documentclass{article}
+\\usepackage{graphicx}
+\\usepackage{amsmath}
+\\usepackage{tikz}
+\\usetikzlibrary{shapes,arrows,positioning}
+\\usepackage{booktabs}
+\\title{Asura Smart Canvas}
+\\author{Your Name}
+\\date{\\today}
+\\begin{document}
+\\maketitle
+\\section{Introduction}
+Welcome to Asura! This is an intelligent research assistant designed to streamline your workflow.
+\\subsection{Getting Started}
+- Use the left panel to search for academic papers or upload your own PDFs.
+- Add papers to your library to chat with them or include them in an AI-powered research compilation.
+- Use the Alchemist (Ctrl+K) to generate complex LaTeX like tables, equations, and diagrams from simple descriptions.
+- Insert image placeholders using the button and map your uploaded images to them in the "Manage Mappings" modal.
+
+\\section{Image Placeholders}
+Here is an example of an image placeholder. Upload an image and it will be automatically mapped.
+%%IMAGE1%%
+\\section{Conclusion}
+Happy researching!
+%%IMAGE2%%
+\\end{document}`;
+
+        let uploadedFiles = [];
+        let placeholderMappings = {};
+        let placeholderLocations = [];
+        let currentAIError = null;
+
+        // Alchemist State
+        let currentCommand = null;
+        let commandHistory = [];
+
+        // Alchemist Commands Configuration
+        const alchemistCommands = [
+            {
+                command: "/table",
+                title: "Create Table",
+                description: "Generate professional LaTeX tables from description",
+                icon: "📊",
+                type: "table"
+            },
+            {
+                command: "/equation",
+                title: "Create Equation",
+                description: "Generate mathematical equations from description",
+                icon: "Σ",
+                type: "equation"
+            },
+            {
+                command: "/diagram",
+                title: "Create Diagram",
+                description: "Generate TikZ diagrams from description",
+                icon: "○",
+                type: "diagram"
+            }
+        ];
+
+        // Research State
+        let currentPaperResults = [];
+        let researchLibrary = [];
+        let currentChatPaperId = null;
+
+        // DOM elements
+        const loadingOverlay = document.getElementById('loading-overlay');
+        const successOverlay = document.getElementById('success-overlay');
+        const loadingText = document.getElementById('loading-text');
+        const loadingSubtext = document.getElementById('loading-subtext');
+        const progressFill = document.getElementById('progress-fill');
+        const successText = document.getElementById('success-text');
+        const chatProgress = document.getElementById('chat-progress');
+        const chatTime = document.getElementById('chat-time');
+        const researchProgress = document.getElementById('research-progress');
+        const researchTime = document.getElementById('research-time');
+
+        const progressOverlay = document.getElementById('progress-overlay');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const latexInput = document.getElementById('latex-input');
+        const imageListDiv = document.getElementById('image-list');
+        const modalPlaceholderListDiv = document.getElementById('modal-placeholder-list');
+        const mappingsBtn = document.getElementById('manage-mappings-btn');
+        const tooltip = document.getElementById('image-tooltip');
+        const tooltipImg = document.getElementById('tooltip-img');
+        const modal = document.getElementById('mappings-modal');
+        const imageCounter = document.getElementById('image-counter');
+        const clearAllBtn = document.getElementById('clear-all-btn');
+
+        // AI Guardian elements
+        const aiGuardian = document.getElementById('ai-guardian');
+        const aiGuardianOverlay = document.getElementById('ai-guardian-overlay');
+        const guardianExplanation = document.getElementById('guardian-explanation');
+        const guardianSuggestion = document.getElementById('guardian-suggestion');
+
+        // Alchemist UI Elements
+        const commandPalette = document.getElementById('command-palette');
+        const commandInput = document.getElementById('command-input');
+        const commandSuggestions = document.getElementById('command-suggestions');
+        const alchemistOverlay = document.getElementById('alchemist-overlay');
+        const alchemistGenerator = document.getElementById('alchemist-generator');
+        const generatorPrompt = document.getElementById('generator-prompt');
+        const generatorTitle = document.getElementById('generator-title');
+        const generatorLoading = document.getElementById('generator-loading');
+        const generatorPromptContainer = document.getElementById('generator-prompt-container');
+
+        // Research UI Elements
+        const researchSearchInput = document.getElementById('research-search-input');
+        const paperResults = document.getElementById('paper-results');
+        const libraryPapers = document.getElementById('library-papers');
+        const libraryCount = document.getElementById('library-count');
+        const pdfUploadZone = document.getElementById('pdf-upload-zone');
+        const pdfUploadInput = document.getElementById('pdf-upload-input');
+        const paperChatModal = document.getElementById('paper-chat-modal');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const chatPaperTitle = document.getElementById('chat-paper-title');
+        const researchPrompt = document.getElementById('research-prompt');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            latexInput.value = defaultLatex;
+            initAlchemist();
+            initResearchFeatures();
+            updateMappingsAndUI();
+        });
+
+
+        // Enhanced loading animations
+        function showLoading(message, submessage = '') {
+            loadingText.textContent = message;
+            loadingSubtext.textContent = submessage;
+            progressFill.style.width = '0%';
+            loadingOverlay.style.display = 'flex';
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 10;
+                if (progress > 90) progress = 90;
+                progressFill.style.width = `${progress}%`;
+            }, 500);
+
+            return {
+                updateProgress: (value) => {
+                    progressFill.style.width = `${value}%`;
+                },
+                complete: () => {
+                    clearInterval(interval);
+                    progressFill.style.width = '100%';
+                    setTimeout(() => {
+                        loadingOverlay.style.display = 'none';
+                    }, 500);
+                },
+                hide: () => {
+                    clearInterval(interval);
+                    loadingOverlay.style.display = 'none';
+                }
+            };
+        }
+
+        function showSuccess(message) {
+            successText.textContent = message;
+            successOverlay.style.display = 'flex';
+            setTimeout(() => {
+                successOverlay.style.display = 'none';
+            }, 2000);
+        }
+
+        function showChatProgress() {
+            chatProgress.style.display = 'flex';
+            let timeLeft = 10;
+            chatTime.textContent = `~${timeLeft}s`;
+
+            const timer = setInterval(() => {
+                timeLeft--;
+                if (timeLeft >= 0) {
+                    chatTime.textContent = `~${timeLeft}s`;
+                } else {
+                    chatTime.textContent = 'Any moment...';
+                }
+            }, 1000);
+
+            return {
+                hide: () => {
+                    clearInterval(timer);
+                    chatProgress.style.display = 'none';
+                }
+            };
+        }
+
+        function showResearchProgress() {
+            researchProgress.style.display = 'flex';
+            let timeLeft = 15;
+            researchTime.textContent = `~${timeLeft}s`;
+
+            const timer = setInterval(() => {
+                timeLeft--;
+                if (timeLeft >= 0) {
+                    researchTime.textContent = `~${timeLeft}s`;
+                } else {
+                    researchTime.textContent = 'Almost done...';
+                }
+            }, 1000);
+
+            return {
+                hide: () => {
+                    clearInterval(timer);
+                    researchProgress.style.display = 'none';
+                }
+            };
+        }
+
+        // Initialize Alchemist
+        function initAlchemist() {
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                    e.preventDefault();
+                    showCommandPalette();
+                }
+
+                if (e.key === 'Escape') {
+                    if (commandPalette.classList.contains('active')) {
+                        hideCommandPalette();
+                    }
+                    if (alchemistGenerator.classList.contains('active')) {
+                        hideAlchemistGenerator();
+                    }
+                    if (aiGuardian.style.display === 'flex') {
+                        hideAIGuardian();
+                    }
+                    if (paperChatModal.classList.contains('active')) {
+                        closePaperChat();
+                    }
+                }
+            });
+
+            renderCommandSuggestions(alchemistCommands);
+        }
+
+        // Command Palette Functions
+        function showCommandPalette() {
+            commandPalette.classList.add('active');
+            alchemistOverlay.classList.add('active');
+            commandInput.value = '';
+            commandInput.focus();
+            renderCommandSuggestions(alchemistCommands);
+        }
+
+        function hideCommandPalette() {
+            commandPalette.classList.remove('active');
+            alchemistOverlay.classList.remove('active');
+        }
+
+        function renderCommandSuggestions(commands) {
+            commandSuggestions.innerHTML = '';
+            commands.forEach((cmd, index) => {
+                const suggestion = document.createElement('div');
+                suggestion.className = 'command-suggestion';
+                suggestion.innerHTML = `
+                    <div class="command-icon">${cmd.icon}</div>
+                    <div class="command-info">
+                        <div class="command-title">${cmd.command}</div>
+                        <div class="command-desc">${cmd.description}</div>
+                    </div>
+                `;
+                suggestion.addEventListener('click', () => selectCommand(cmd));
+                commandSuggestions.appendChild(suggestion);
+            });
+        }
+
+        function selectCommand(command) {
+            currentCommand = command;
+            hideCommandPalette();
+            showAlchemistGenerator(command);
+        }
+
+        function showAlchemistGenerator(command) {
+            generatorTitle.textContent = `The Alchemist - ${command.title}`;
+            generatorPrompt.placeholder = `Describe the ${command.type} you want to create...\n\nExamples:\n${command.type === 'table' ? 'Create a 3-column table with Model, Accuracy, F1-Score columns and sample data...' :
+                command.type === 'equation' ? 'Schrodinger\'s equation: i * h-bar * partial derivative of Psi with respect to t = H * Psi' :
+                    'Create a TikZ flowchart with three nodes: Input Data -> Processing Step -> Output Results'
+                }`;
+
+            generatorPrompt.value = '';
+            generatorLoading.classList.remove('active');
+            generatorPromptContainer.style.display = 'block';
+            alchemistGenerator.classList.add('active');
+            alchemistOverlay.classList.add('active');
+            setTimeout(() => generatorPrompt.focus(), 100);
+        }
+
+        function hideAlchemistGenerator() {
+            alchemistGenerator.classList.remove('active');
+            alchemistOverlay.classList.remove('active');
+            currentCommand = null;
+        }
+
+        // Main Generation Function
+        async function generateWithAlchemist() {
+            const prompt = generatorPrompt.value.trim();
+            if (!prompt) {
+                alert('Please describe what you want to create.');
+                return;
+            }
+
+            if (!currentCommand) {
+                alert('No command selected.');
+                return;
+            }
+
+            generatorPromptContainer.style.display = 'none';
+            generatorLoading.classList.add('active');
+
+            try {
+                const response = await fetch('http://localhost:8000/alchemist/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        command_type: currentCommand.type,
+                        user_prompt: prompt,
+                        context: latexInput.value
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    insertGeneratedLaTeX(result.latex_code);
+                    hideAlchemistGenerator();
+                    setTimeout(() => {
+                        sendToBackend();
+                    }, 1000);
+                } else {
+                    alert(`Generation failed: ${result.error}`);
+                    generatorPromptContainer.style.display = 'block';
+                    generatorLoading.classList.remove('active');
+                }
+            } catch (error) {
+                alert('Failed to connect to Alchemist service. Please check if the backend is running.');
+                console.error('Alchemist error:', error);
+                generatorPromptContainer.style.display = 'block';
+                generatorLoading.classList.remove('active');
+            }
+        }
+
+        function insertGeneratedLaTeX(latexCode) {
+            const textarea = latexInput;
+            const startPos = textarea.selectionStart;
+            const endPos = textarea.selectionEnd;
+            const before = textarea.value.substring(0, startPos);
+            const after = textarea.value.substring(endPos, textarea.value.length);
+            const insertion = `\n\n% --- Generated by The Alchemist ---\n${latexCode}\n% --- End Generated Content ---\n\n`;
+            textarea.value = before + insertion + after;
+            updateMappingsAndUI();
+            const newCursorPos = startPos + insertion.length;
+            textarea.setSelectionRange(newCursorPos, newCursorPos);
+            textarea.focus();
+        }
+
+        // Command input filtering
+        commandInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            if (query.startsWith('/')) {
+                const filteredCommands = alchemistCommands.filter(cmd =>
+                    cmd.command.toLowerCase().includes(query) ||
+                    cmd.title.toLowerCase().includes(query) ||
+                    cmd.description.toLowerCase().includes(query)
+                );
+                renderCommandSuggestions(filteredCommands);
+            } else {
+                renderCommandSuggestions(alchemistCommands);
+            }
+        });
+
+        commandInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const firstSuggestion = commandSuggestions.querySelector('.command-suggestion');
+                if (firstSuggestion) {
+                    const commandIndex = Array.from(commandSuggestions.children).indexOf(firstSuggestion);
+                    selectCommand(alchemistCommands[commandIndex]);
+                }
+            }
+        });
+
+        // Initialize Research Features
+        function initResearchFeatures() {
+            let searchTimeout;
+            researchSearchInput.addEventListener('input', (e) => {
+                clearTimeout(searchTimeout);
+                if (e.target.value.length > 2) {
+                    const loading = showLoading(
+                        'Searching Research Papers',
+                        'Scanning through academic databases...'
+                    );
+                    searchTimeout = setTimeout(() => {
+                        searchPapers(e.target.value).finally(() => {
+                            loading.complete();
+                        });
+                    }, 800);
+                } else {
+                    clearPaperResults();
+                }
+            });
+
+            pdfUploadZone.addEventListener('click', () => {
+                pdfUploadInput.click();
+            });
+
+            pdfUploadInput.addEventListener('change', handlePdfUpload);
+
+            pdfUploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                pdfUploadZone.style.background = 'var(--bg-tertiary)';
+            });
+
+            pdfUploadZone.addEventListener('dragleave', () => {
+                pdfUploadZone.style.background = '';
+            });
+
+            pdfUploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                pdfUploadZone.style.background = '';
+                const files = e.dataTransfer.files;
+                if (files.length > 0 && files[0].type === 'application/pdf') {
+                    uploadPdfFile(files[0]);
+                }
+            });
+
+            loadResearchLibrary();
+        }
+
+        // Paper Search
+        async function searchPapers(query) {
+            try {
+                const response = await fetch('http://localhost:8000/cartographer/search', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        query: query,
+                        max_results: 10
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    currentPaperResults = result.papers;
+                    renderPaperResults();
+                } else {
+                    console.error('Search failed:', result.error);
+                }
+            } catch (error) {
+                console.error('Search error:', error);
+            }
+        }
+
+        function renderPaperResults() {
+            paperResults.innerHTML = '';
+            currentPaperResults.forEach((paper, index) => {
+                const paperCard = document.createElement('div');
+                paperCard.className = 'paper-card';
+                const authors = paper.authors ? paper.authors.slice(0, 3).join(', ') : 'Unknown authors';
+                const abstract = paper.abstract || 'No abstract available';
+                const year = paper.year || 'Unknown year';
+                const source = paper.source || 'Unknown source';
+
+                paperCard.innerHTML = `
+                    <div class="paper-title">${paper.title}</div>
+                    <div class="paper-authors">${authors}</div>
+                    <div class="paper-abstract">${abstract}</div>
+                    <div class="paper-meta">
+                        <span>${year}</span>
+                        <span>${source}</span>
+                    </div>
+                    <div class="paper-actions">
+                        <button class="btn btn-secondary btn-sm" onclick="previewPaper(${index})">Preview</button>
+                        <button class="btn btn-primary btn-sm" onclick="importPaper(${index})">Add to Library</button>
+                    </div>
+                `;
+                paperResults.appendChild(paperCard);
+            });
+        }
+
+        function clearPaperResults() {
+            paperResults.innerHTML = '';
+            currentPaperResults = [];
+        }
+
+        // Paper Import with Animation
+        async function importPaper(index) {
+            const paper = currentPaperResults[index];
+            const loading = showLoading(
+                'Adding to Library',
+                `Importing "${paper.title.substring(0, 50)}..."`
+            );
+
+            try {
+                const response = await fetch('http://localhost:8000/cartographer/import-paper', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        paper_data: paper,
+                        download_pdf: true
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    loading.complete();
+                    showSuccess('Paper Added to Library');
+                    loadResearchLibrary();
+                } else {
+                    loading.hide();
+                    alert('Failed to import paper: ' + result.error);
+                }
+            } catch (error) {
+                loading.hide();
+                console.error('Import error:', error);
+                alert('Error importing paper');
+            }
+        }
+
+        // PDF Upload
+        function handlePdfUpload(event) {
+            const file = event.target.files[0];
+            if (file && file.type === 'application/pdf') {
+                uploadPdfFile(file);
+            }
+        }
+
+        async function uploadPdfFile(file) {
+            const loading = showLoading('Uploading PDF', 'Analyzing document content...');
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('http://localhost:8000/cartographer/upload-pdf', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    loading.complete();
+                    showSuccess('PDF Uploaded');
+                    loadResearchLibrary();
+                } else {
+                    loading.hide();
+                    alert('Failed to upload PDF: ' + result.error);
+                }
+            } catch (error) {
+                loading.hide();
+                console.error('Upload error:', error);
+                alert('Error uploading PDF');
+            }
+        }
+
+        // Library Management
+        async function loadResearchLibrary() {
+            try {
+                const response = await fetch('http://localhost:8000/cartographer/library');
+                const result = await response.json();
+                if (result.success) {
+                    researchLibrary = result.papers;
+                    renderLibrary();
+                }
+            } catch (error) {
+                console.error('Library load error:', error);
+            }
+        }
+
+        function renderLibrary() {
+            libraryPapers.innerHTML = '';
+            libraryCount.textContent = `${researchLibrary.length} paper${researchLibrary.length !== 1 ? 's' : ''}`;
+            researchLibrary.forEach(paper => {
+                const libraryItem = document.createElement('div');
+                libraryItem.className = 'library-item';
+                libraryItem.innerHTML = `
+                    <div class="library-icon">📄</div>
+                    <div class="library-content" onclick="openPaperChat('${paper.id}')" title="${paper.metadata.title}">
+                        <div class="library-title">${paper.metadata.title}</div>
+                        <div class="library-authors">${paper.metadata.authors?.slice(0, 2).join(', ') || 'Unknown Authors'}</div>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-left: auto;">
+                        <button class="btn btn-secondary btn-sm" onclick="openPaperChat('${paper.id}')">Chat</button>
+                        <button class="btn btn-sm clear-all-btn" style="width: auto; margin-top:0;" onclick="deletePaper('${paper.id}')">Delete</button>
+                    </div>
+                `;
+                libraryPapers.appendChild(libraryItem);
+            });
+        }
+
+        // Paper Chat
+        function openPaperChat(paperId) {
+            const paper = researchLibrary.find(p => p.id === paperId);
+            if (!paper) return;
+
+            currentChatPaperId = paperId;
+            chatPaperTitle.textContent = `Chat: ${paper.metadata.title}`;
+            chatMessages.innerHTML = '';
+            paperChatModal.classList.add('active');
+            alchemistOverlay.classList.add('active');
+            addChatMessage('assistant', `I've loaded "${paper.metadata.title}". Ask me anything about this paper!`);
+            setTimeout(() => chatInput.focus(), 100);
+        }
+
+        function closePaperChat() {
+            paperChatModal.classList.remove('active');
+            alchemistOverlay.classList.remove('active');
+            currentChatPaperId = null;
+        }
+
+        function handleChatKeypress(event) {
+            if (event.key === 'Enter' && chatInput.value.trim()) {
+                sendChatMessage(chatInput.value.trim());
+                chatInput.value = '';
+            }
+        }
+
+        async function sendChatMessage(question) {
+            if (!currentChatPaperId) return;
+
+            addChatMessage('user', question);
+            const progress = showChatProgress();
+
+            try {
+                const response = await fetch('http://localhost:8000/cartographer/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        paper_id: currentChatPaperId,
+                        question: question
+                    })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    addChatMessage('assistant', result.answer);
+                } else {
+                    addChatMessage('assistant', 'Error: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Chat error:', error);
+                addChatMessage('assistant', 'Error connecting to chat service');
+            } finally {
+                progress.hide();
+            }
+        }
+
+        function addChatMessage(sender, text) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}`;
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Research Compilation with Animation
+        async function generateResearchCompilation() {
+            const prompt = researchPrompt.value.trim();
+            if (!prompt) {
+                alert('Please describe what you want to research and compile.');
+                return;
+            }
+
+            if (researchLibrary.length === 0) {
+                alert('Please add some papers to your library first.');
+                return;
+            }
+
+            const progress = showResearchProgress();
+
+            try {
+                const paperIds = researchLibrary.map(paper => paper.id);
+                const response = await fetch('http://localhost:8000/cartographer/research-chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        question: prompt,
+                        paper_ids: paperIds
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const currentContent = latexInput.value;
+                    const insertion = `\n\n% --- Research Compilation ---\n${result.latex_content}\n% --- End Research ---\n\n`;
+                    latexInput.value = currentContent + insertion;
+                    updateMappingsAndUI();
+                    showSuccess('Research Compiled');
+                    setTimeout(() => {
+                        sendToBackend();
+                    }, 1000);
+                } else {
+                    alert('Research compilation failed: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Research compilation error:', error);
+                alert('Error generating research compilation');
+            } finally {
+                progress.hide();
+            }
+        }
+
+        // Preview function
+        function previewPaper(index) {
+            const paper = currentPaperResults[index];
+            alert(`Preview: ${paper.title}\n\nAuthors: ${paper.authors?.join(', ') || 'Unknown authors'}\n\nAbstract: ${paper.abstract}`);
+        }
+
+        // Delete Paper
+        async function deletePaper(paperId) {
+            if (!confirm('Are you sure you want to delete this paper from your library?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:8000/cartographer/delete-paper', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        paper_id: paperId
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showSuccess('Paper deleted');
+                    loadResearchLibrary();
+                    if (currentChatPaperId === paperId) {
+                        closePaperChat();
+                    }
+                } else {
+                    alert('Failed to delete paper: ' + result.error);
+                }
+            } catch (error) {
+                console.error('Delete error:', error);
+                alert('Error deleting paper');
+            }
+        }
+
+        // ALL ORIGINAL IMAGE MANAGEMENT AND MAPPING FUNCTIONS
+        function updateMappingsAndUI() {
+            const content = latexInput.value;
+            placeholderLocations = [];
+            const regex = /%%(IMAGE\d+)%%/g;
+            let match;
+            while ((match = regex.exec(content)) !== null) {
+                placeholderLocations.push({
+                    name: match[1],
+                    startIndex: match.index,
+                    endIndex: match.index + match[0].length
+                });
+            }
+
+            const uniquePlaceholderNames = [...new Set(placeholderLocations.map(p => p.name))];
+            const mappedFiles = Object.values(placeholderMappings).filter(m => m && m.file).map(m => m.file);
+            const unmappedFiles = uploadedFiles.filter(f => !mappedFiles.includes(f));
+
+            uniquePlaceholderNames.forEach(pName => {
+                if (!placeholderMappings[pName] && unmappedFiles.length > 0) {
+                    placeholderMappings[pName] = {
+                        file: unmappedFiles.shift(),
+                        size: '0.8',
+                        caption: ''
+                    };
+                }
+            });
+
+            renderImageList();
+            renderPlaceholderList(uniquePlaceholderNames);
+            updateMappingsButton(uniquePlaceholderNames.length);
+            updateImageCounter();
+        }
+
+        function updateImageCounter() {
+            const count = uploadedFiles.length;
+            if (count === 0) {
+                imageCounter.textContent = 'No images uploaded';
+                clearAllBtn.style.display = 'none';
+            } else {
+                imageCounter.textContent = `${count} image${count !== 1 ? 's' : ''} uploaded`;
+                clearAllBtn.style.display = 'block';
+            }
+        }
+
+        function deleteImage(index) {
+            const fileToRemove = uploadedFiles[index];
+            uploadedFiles.splice(index, 1);
+            Object.keys(placeholderMappings).forEach(key => {
+                if (placeholderMappings[key] && placeholderMappings[key].file === fileToRemove) {
+                    placeholderMappings[key].file = null;
+                }
+            });
+            updateMappingsAndUI();
+        }
+
+        function clearAllImages() {
+            if (uploadedFiles.length > 0) {
+                if (confirm(`Are you sure you want to remove all ${uploadedFiles.length} images?`)) {
+                    uploadedFiles = [];
+                    Object.keys(placeholderMappings).forEach(key => {
+                        placeholderMappings[key].file = null;
+                    });
+                    updateMappingsAndUI();
+                }
+            }
+        }
+
+        function handleEditorClick(event) {
+            const pos = event.target.selectionStart;
+            const clickedPlaceholder = placeholderLocations.find(p => pos >= p.startIndex && pos <= p.endIndex);
+            if (clickedPlaceholder) {
+                showTooltip(clickedPlaceholder.name, event);
+            } else {
+                hideTooltip();
+            }
+        }
+
+        function showTooltip(placeholderName, event) {
+            const mapping = placeholderMappings[placeholderName];
+            if (mapping && mapping.file) {
+                tooltipImg.src = URL.createObjectURL(mapping.file);
+                tooltip.style.left = `${event.clientX + 15}px`;
+                tooltip.style.top = `${event.clientY + 15}px`;
+                tooltip.style.display = 'block';
+            } else {
+                hideTooltip();
+            }
+        }
+
+        function handleEditorMouseMove(event) {
+            const pos = event.target.selectionStart;
+            const hoveredPlaceholder = placeholderLocations.find(p => pos >= p.startIndex && pos <= p.endIndex);
+            if (hoveredPlaceholder) {
+                showTooltip(hoveredPlaceholder.name, event);
+            } else {
+                hideTooltip();
+            }
+        }
+
+        function hideTooltip() {
+            tooltip.style.display = 'none';
+        }
+
+        function insertPlaceholder() {
+            const content = latexInput.value;
+            const existingPlaceholders = content.match(/%%IMAGE(\d+)%%/g) || [];
+            const existingNumbers = existingPlaceholders.map(p => parseInt(p.match(/\d+/)[0]));
+            let nextNum = 1;
+            while (existingNumbers.includes(nextNum)) {
+                nextNum++;
+            }
+            const newPlaceholder = `%%IMAGE${nextNum}%%`;
+            const pos = latexInput.selectionStart;
+            latexInput.value = content.substring(0, pos) + newPlaceholder + content.substring(pos);
+            latexInput.focus();
+            latexInput.setSelectionRange(pos + newPlaceholder.length, pos + newPlaceholder.length);
+            updateMappingsAndUI();
+        }
+
+        function handleFiles(files) {
+            uploadedFiles.push(...Array.from(files));
+            updateMappingsAndUI();
+        }
+
+        function renderImageList() {
+            imageListDiv.innerHTML = '';
+            uploadedFiles.forEach((file, index) => {
+                const assetDiv = document.createElement('div');
+                assetDiv.className = 'image-asset';
+                assetDiv.draggable = true;
+                assetDiv.ondragstart = (ev) => ev.dataTransfer.setData("fileIndex", index);
+
+                const thumb = document.createElement('img');
+                thumb.className = 'thumbnail';
+                thumb.src = URL.createObjectURL(file);
+
+                const filename = document.createElement('span');
+                filename.className = 'filename';
+                filename.textContent = file.name;
+
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.textContent = '×';
+                deleteBtn.title = 'Remove this image';
+                deleteBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    deleteImage(index);
+                };
+
+                assetDiv.appendChild(thumb);
+                assetDiv.appendChild(filename);
+                assetDiv.appendChild(deleteBtn);
+                imageListDiv.appendChild(assetDiv);
+            });
+        }
+
+        function renderPlaceholderList(placeholderNames) {
+            modalPlaceholderListDiv.innerHTML = '';
+            placeholderNames.sort().forEach(pName => {
+                const slotDiv = document.createElement('div');
+                slotDiv.className = 'placeholder-slot';
+                slotDiv.dataset.placeholderName = pName;
+                slotDiv.draggable = true;
+                slotDiv.ondragstart = (ev) => ev.dataTransfer.setData("sourcePlaceholderName", pName);
+                slotDiv.ondragover = (ev) => {
+                    ev.preventDefault();
+                    ev.target.closest('.placeholder-slot').classList.add('drag-over');
+                };
+                slotDiv.ondragleave = (ev) => ev.target.closest('.placeholder-slot').classList.remove('drag-over');
+                slotDiv.ondrop = (ev) => dropOnPlaceholder(ev);
+
+                const label = document.createElement('span');
+                label.className = 'placeholder-label';
+                label.textContent = pName;
+
+                const mapping = placeholderMappings[pName];
+
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'placeholder-slot-content';
+
+                const controlsDiv = document.createElement('div');
+                controlsDiv.className = 'placeholder-controls';
+
+                if (mapping && mapping.file) {
+                    const thumb = document.createElement('img');
+                    thumb.className = 'thumbnail';
+                    thumb.src = URL.createObjectURL(mapping.file);
+
+                    const filename = document.createElement('span');
+                    filename.className = 'filename';
+                    filename.textContent = mapping.file.name;
+
+                    const sizeControlDiv = document.createElement('div');
+                    sizeControlDiv.className = 'control-row';
+
+                    const sizeLabel = document.createElement('label');
+                    sizeLabel.textContent = 'Size:';
+                    sizeLabel.style.fontSize = '12px';
+                    sizeLabel.style.color = 'var(--text-secondary)';
+
+                    const sizeInput = document.createElement('input');
+                    sizeInput.type = 'text';
+                    sizeInput.value = mapping.size || '0.8';
+                    sizeInput.style.width = '50px';
+                    sizeInput.style.background = 'var(--bg-primary)';
+                    sizeInput.style.color = 'var(--text-primary)';
+                    sizeInput.style.border = '1px solid var(--border-color)';
+                    sizeInput.style.borderRadius = 'var(--radius-sm)';
+                    sizeInput.style.padding = '4px';
+                    sizeInput.style.textAlign = 'center';
+                    sizeInput.onchange = (e) => {
+                        placeholderMappings[pName].size = e.target.value;
+                    };
+                    sizeInput.onclick = (e) => e.stopPropagation();
+
+                    sizeControlDiv.appendChild(sizeLabel);
+                    sizeControlDiv.appendChild(sizeInput);
+
+                    const captionControlDiv = document.createElement('div');
+                    captionControlDiv.className = 'caption-control';
+
+                    const captionLabel = document.createElement('label');
+                    captionLabel.textContent = 'Figure Caption:';
+                    captionLabel.htmlFor = `caption-${pName}`;
+
+                    const captionInput = document.createElement('input');
+                    captionInput.type = 'text';
+                    captionInput.id = `caption-${pName}`;
+                    captionInput.placeholder = 'Enter custom caption...';
+                    captionInput.value = mapping.caption || '';
+                    captionInput.onchange = (e) => {
+                        placeholderMappings[pName].caption = e.target.value;
+                    };
+                    captionInput.onclick = (e) => e.stopPropagation();
+
+                    const captionHint = document.createElement('div');
+                    captionHint.className = 'caption-hint';
+                    captionHint.textContent = mapping.caption ? `Will display as: "${mapping.caption}"` : 'Leave empty for filename';
+
+                    captionControlDiv.appendChild(captionLabel);
+                    captionControlDiv.appendChild(captionInput);
+                    captionControlDiv.appendChild(captionHint);
+
+                    controlsDiv.appendChild(sizeControlDiv);
+                    controlsDiv.appendChild(captionControlDiv);
+
+                    contentDiv.appendChild(thumb);
+                    contentDiv.appendChild(filename);
+                } else {
+                    const noImageText = document.createElement('span');
+                    noImageText.className = 'filename';
+                    noImageText.textContent = 'No image mapped';
+                    noImageText.style.color = 'var(--text-secondary)';
+                    contentDiv.appendChild(noImageText);
+                }
+
+                slotDiv.appendChild(label);
+                slotDiv.appendChild(contentDiv);
+                slotDiv.appendChild(controlsDiv);
+                modalPlaceholderListDiv.appendChild(slotDiv);
+            });
+        }
+
+        function updateMappingsButton(placeholderCount) {
+            const mappedPlaceholders = Object.keys(placeholderMappings).filter(pName => {
+                const uniqueNames = new Set(placeholderLocations.map(p => p.name));
+                return uniqueNames.has(pName) && placeholderMappings[pName] && placeholderMappings[pName].file;
+            });
+            const mappedCount = mappedPlaceholders.length;
+            mappingsBtn.textContent = `Manage Mappings (${mappedCount}/${placeholderCount})`;
+        }
+
+
+        function dropOnPlaceholder(ev) {
+            ev.preventDefault();
+            const targetSlot = ev.target.closest('.placeholder-slot');
+            targetSlot.classList.remove('drag-over');
+            const targetPlaceholderName = targetSlot.dataset.placeholderName;
+            const fileIndex = ev.dataTransfer.getData("fileIndex");
+            const sourcePlaceholderName = ev.dataTransfer.getData("sourcePlaceholderName");
+
+            if (fileIndex !== "") {
+                const currentMapping = placeholderMappings[targetPlaceholderName] || {};
+                placeholderMappings[targetPlaceholderName] = {
+                    file: uploadedFiles[fileIndex],
+                    size: currentMapping.size || '0.8',
+                    caption: currentMapping.caption || ''
+                };
+            } else if (sourcePlaceholderName !== "" && sourcePlaceholderName !== targetPlaceholderName) {
+                [placeholderMappings[targetPlaceholderName], placeholderMappings[sourcePlaceholderName]] =
+                    [placeholderMappings[sourcePlaceholderName], placeholderMappings[targetPlaceholderName]];
+            }
+            updateMappingsAndUI();
+        }
+
+        function openMappingsModal() {
+            modal.style.display = 'flex';
+        }
+
+        function closeMappingsModal() {
+            modal.style.display = 'none';
+        }
+
+        function closeOnOverlayClick(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeMappingsModal();
+            }
+        }
+
+        // AI Guardian Functions
+        function showAIGuardian(aiSuggestion, errorLog, errorLine) {
+            currentAIError = {
+                suggestion: aiSuggestion,
+                log: errorLog,
+                line: errorLine || 1
+            };
+
+            guardianExplanation.textContent = aiSuggestion.explanation || 'The AI Guardian detected a LaTeX compilation error.';
+            guardianSuggestion.textContent = aiSuggestion.suggestion || 'Check the compilation log for details.';
+
+            aiGuardian.style.display = 'block';
+            aiGuardianOverlay.style.display = 'block';
+        }
+
+        function hideAIGuardian() {
+            aiGuardian.style.display = 'none';
+            aiGuardianOverlay.style.display = 'none';
+            currentAIError = null;
+        }
+
+        function applyAIFix() {
+            if (currentAIError && currentAIError.suggestion.suggestion) {
+                const suggestion = currentAIError.suggestion.suggestion;
+                const explanation = currentAIError.suggestion.explanation;
+
+                let fixedCode = extractFixFromAIResponse(explanation, suggestion);
+
+                if (fixedCode) {
+                    applyFixToEditor(fixedCode);
+                    hideAIGuardian();
+                    setTimeout(() => {
+                        sendToBackend();
+                    }, 500);
+                } else {
+                    alert('The AI Guardian suggests: ' + explanation + '\n\nPlease apply the fix manually.');
+                    latexInput.focus();
+                    hideAIGuardian();
+                }
+            }
+        }
+
+        function extractFixFromAIResponse(explanation, suggestion) {
+            const latexPatterns = [
+                /\\section\{[^}]+\}/g,
+                /\\subsection\{[^}]+\}/g,
+                /\\begin\{document\}/g,
+                /\\end\{document\}/g,
+                /\\usepackage\{[^}]+\}/g,
+                /\\includegraphics(\[[^\]]*\])?\{[^}]+\}/g,
+            ];
+
+            for (const pattern of latexPatterns) {
+                const matches = suggestion.match(pattern);
+                if (matches && matches.length > 0) {
+                    return matches[0];
+                }
+            }
+
+            if (explanation.includes('\\sction') || explanation.includes('typo')) {
+                return '\\section{Introduction}';
+            }
+
+            if (explanation.includes('missing') && explanation.includes('{')) {
+                return '}';
+            }
+
+            if (explanation.includes('missing') && explanation.includes('\\end{document}')) {
+                return '\\end{document}';
+            }
+
+            return null;
+        }
+
+        function applyFixToEditor(fixedCode) {
+            const content = latexInput.value;
+            const lines = content.split('\n');
+
+            if (currentAIError && currentAIError.line && currentAIError.line <= lines.length) {
+                const errorLineIndex = currentAIError.line - 1;
+                const errorLine = lines[errorLineIndex];
+
+                if (errorLine.includes('\\sction')) {
+                    lines[errorLineIndex] = errorLine.replace('\\sction', '\\section');
+                } else if (errorLine.includes('\\secion')) {
+                    lines[errorLineIndex] = errorLine.replace('\\secion', '\\section');
+                } else if (errorLine.includes('\\subsction')) {
+                    lines[errorLineIndex] = errorLine.replace('\\subsction', '\\subsection');
+                } else if (errorLine.trim() === '\\begin{document}' && fixedCode === '}') {
+                    const previousLineIndex = errorLineIndex - 1;
+                    if (previousLineIndex >= 0) {
+                        lines[previousLineIndex] = lines[previousLineIndex] + '}';
+                    }
+                } else if (fixedCode) {
+                    if (fixedCode === '\\section{Introduction}') {
+                        lines[errorLineIndex] = '\\section{Introduction}';
+                    } else if (fixedCode === '\\end{document}') {
+                        lines.push('\\end{document}');
+                    } else {
+                        lines[errorLineIndex] = fixedCode;
+                    }
+                }
+
+                latexInput.value = lines.join('\n');
+                updateMappingsAndUI();
+            } else {
+                applySmartFix(content, fixedCode);
+            }
+        }
+
+        function applySmartFix(content, fixedCode) {
+            let newContent = content;
+
+            newContent = newContent.replace(/\\sction/g, '\\section');
+            newContent = newContent.replace(/\\secion/g, '\\section');
+            newContent = newContent.replace(/\\subsction/g, '\\subsection');
+
+            if (!newContent.includes('\\end{document}') && fixedCode === '\\end{document}') {
+                newContent += '\n\\end{document}';
+            }
+
+            const openBraces = (newContent.match(/{/g) || []).length;
+            const closeBraces = (newContent.match(/}/g) || []).length;
+            if (openBraces > closeBraces && fixedCode === '}') {
+                const lines = newContent.split('\n');
+                for (let i = lines.length - 1; i >= 0; i--) {
+                    if (lines[i].includes('{') && !lines[i].includes('}')) {
+                        lines[i] = lines[i] + '}';
+                        break;
+                    }
+                }
+                newContent = lines.join('\n');
+            }
+
+            latexInput.value = newContent;
+            updateMappingsAndUI();
+        }
+
+        async function sendToBackend() {
+            let progressInterval;
+            const totalDuration = 15;
+            let elapsed = 0;
+
+            try {
+                progressOverlay.style.display = 'flex';
+                progressBar.style.width = '0%';
+                progressText.textContent = `Compiling... Estimated time remaining: ${totalDuration}s`;
+                const pdfViewer = document.getElementById('pdf-viewer');
+                pdfViewer.src = 'about:blank';
+
+                progressInterval = setInterval(() => {
+                    elapsed++;
+                    let progress = Math.min(95, 10 + (elapsed / totalDuration) * 85);
+                    progressBar.style.width = `${progress}%`;
+                    const timeLeft = Math.max(0, totalDuration - elapsed);
+                    progressText.textContent = `Compiling... Estimated time remaining: ${timeLeft}s`;
+                    if (timeLeft === 0) {
+                        progressText.textContent = `Finalizing document...`;
+                    }
+                }, 1000);
+
+                let processedContent = latexInput.value;
+                for (const [pName, mapping] of Object.entries(placeholderMappings)) {
+                    if (mapping && mapping.file) {
+                        const placeholderRegex = new RegExp(`%%${pName}%%`, 'g');
+                        const size = mapping.size || '0.8';
+                        const caption = mapping.caption || '';
+                        const replacement = `%%INSERT_IMAGE: ${mapping.file.name}|size=${size}|caption=${caption}%%`;
+                        processedContent = processedContent.replace(placeholderRegex, replacement);
+                    }
+                }
+
+                const formData = new FormData();
+                formData.append('latex_content', processedContent);
+                uploadedFiles.forEach(file => formData.append('images', file));
+
+                const response = await fetch('http://localhost:8000/compile', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                progressBar.style.width = '100%';
+                if (response.ok && response.headers.get("Content-Type") === "application/pdf") {
+                    const blob = await response.blob();
+                    pdfViewer.src = URL.createObjectURL(blob);
+                } else {
+                    const result = await response.json();
+                    if (result.ai_suggestion) {
+                        showAIGuardian(result.ai_suggestion, result.log, result.error_line);
+                    } else {
+                        alert(`Compilation Failed!\n--- LOG ---\n${result.log}`);
+                    }
+                }
+            } catch (error) {
+                alert('Fatal Error: Could not connect to the backend.');
+                console.error("Fetch error:", error);
+            } finally {
+                clearInterval(progressInterval);
+                progressOverlay.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+
+</html>
