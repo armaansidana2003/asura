@@ -9,9 +9,14 @@ venv/
 .env
 
 # Docker
-# Ignore the persistent data volumes
+# Ignore the persistent data volumes if they appear
 research_data/
 ollama_data/
+
+# Explicitly ignore user-generated backend files and folders
+backend/temp_jobs/
+backend/references.bib
+backend/research_papers/
 
 # Editor/OS specific
 .idea/
