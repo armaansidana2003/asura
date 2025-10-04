@@ -1,10 +1,13 @@
+# This is the universal base configuration. It works on any machine with Docker.
+# By default, Ollama will run in CPU mode.
+
 services:
   backend:
     build: ./backend
     ports:
       - "8000:8000"
     volumes:
-      # This new volume will persist all user-generated research data
+      # This volume persists all user-generated research data
       - asura_research_data:/app/research_data
     depends_on:
       - ollama
@@ -25,24 +28,15 @@ services:
       - "11434:11434"
     volumes:
       - ollama_data:/root/.ollama
-    # This entrypoint script is a huge UX improvement.
-    # It starts the Ollama server, waits a few seconds for it to initialize,
-    # then automatically pulls the required AI model so the user doesn't have to.
+    # This entrypoint script starts the server and pulls the required AI model.
     entrypoint: >
-      bash -c "ollama serve &
-               echo 'Starting Ollama server...';
+      bash -c "/bin/ollama serve &
+               echo 'Ollama server starting...';
                sleep 15 &&
                echo 'Pulling AI model (codellama:7b)... This may take a while on first run.';
                ollama pull codellama:7b &&
                echo 'Model pulled successfully. Asura is ready.' &&
                wait"
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all # Use 'all' for more flexibility
-              capabilities: [ gpu ]
 
 # Define the named volumes at the top level
 volumes:

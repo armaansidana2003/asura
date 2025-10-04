@@ -3,4 +3,17 @@ uvicorn==0.24.0
 python-multipart==0.0.6
 requests==2.31.0
 pydantic==2.5.0
-PyPDF2==3.0.1
+
+# -- RAG & PDF Processing Dependencies --
+chromadb==0.4.22
+sentence-transformers==2.2.2
+pypdfium2==4.25.0
+
+# -- FIXES FOR DEPENDENCY CONFLICTS --
+# Pinning sub-dependencies to known compatible versions
+numpy<2.0
+huggingface-hub<0.21.0
+tokenizers==0.15.2
+torch==2.1.2
+torchvision==0.16.2
+torchaudio==2.1.2

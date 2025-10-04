@@ -37,23 +37,23 @@ Never get lost in the sea of literature again. The Cartographer is your intellig
 
 *   **Massive Search:** Instantly query over 50 million academic papers from leading sources like **arXiv** and **Semantic Scholar**.
 *   **Intelligent Ranking:** Results are sorted by relevance to get you to the most important information, faster.
-*   **One-Click Import:** Found a paper you like? One click adds it to your personal library.
+*   **One-Click Import:** Found a paper you like? One click adds it to your personal library, downloads the PDF, and makes it ready for AI analysis.
 
-### 📚 The Librarian: Your Personal Research Vault
+### 📚 The Librarian & The Knowledge Base
 
-Your library is the heart of your research. The Librarian keeps it organized, accessible, and intelligent.
+Your library is the heart of your research. Asura turns your collection of PDFs into a searchable, intelligent knowledge base.
 
 *   **PDF Management:** Download papers directly from search results or upload your own PDFs.
 *   **Automatic BibTeX:** Asura automatically generates a clean BibTeX entry for every paper you import and adds it to your project's `references.bib` file.
-*   **Centralized Library:** See all your collected research in one clean, searchable view.
+*   **Vector Embeddings:** When you add a paper, Asura reads and "understands" it, storing its knowledge in a local vector database for lightning-fast semantic search.
 
 ### 💬 AI Paper Chat: Have a Conversation with Your Research
 
 Don't just read papers—understand them. Ask questions in plain English and get instant, context-aware answers based on the paper's content.
 
-*   **Deep Understanding:** Ask about methodology, key findings, or definitions of complex terms.
-*   **Summarization:** Request summaries of the abstract, introduction, or conclusion.
-*   **Cross-Reference (coming soon):** Ask questions across your entire library to synthesize information from multiple sources at once.
+*   **Deep Understanding:** Ask about methodology, key findings, or definitions of complex terms across documents of any length.
+*   **Multi-Paper Synthesis:** Ask questions across your entire library to synthesize information from multiple sources at once.
+*   **Streaming & Cancellable:** Get real-time answers and maintain full control by stopping generation at any time.
 
 ### ⚗️ The Alchemist: Transmute Ideas into Perfect LaTeX
 
@@ -78,6 +78,7 @@ LaTeX compilation errors are cryptic and frustrating. The AI Guardian analyzes y
 *   **Backend:** FastAPI (Python)
 *   **Frontend:** Vanilla HTML, CSS, JavaScript
 *   **AI:** Ollama with the `codellama:7b` model
+*   **RAG & Vector Search:** ChromaDB & Sentence-Transformers
 *   **Deployment:** Docker & Docker Compose
 *   **LaTeX Compilation:** TeX Live
 
@@ -85,16 +86,16 @@ LaTeX compilation errors are cryptic and frustrating. The AI Guardian analyzes y
 
 ## 🚀 Getting Started
 
-Asura runs entirely in Docker. All you need is a machine with Docker installed.
+Asura runs entirely in Docker and is designed for a simple, universal setup. The same commands work on Windows, macOS, and Linux.
 
 ### Prerequisites
 
-*   **macOS & Windows:** Install **[Docker Desktop](https://www.docker.com/products/docker-desktop/)**.
-*   **Linux:** Install **[Docker Engine](https://docs.docker.com/engine/install/)** and the **[Docker Compose Plugin](https://docs.docker.com/compose/install/)**.
+*   **Docker:** You must have Docker installed and running.
+    *   **macOS & Windows:** Install **[Docker Desktop](https://www.docker.com/products/docker-desktop/)**.
+    *   **Linux:** Install **[Docker Engine](https://docs.docker.com/engine/install/)** and the **[Docker Compose Plugin](https://docs.docker.com/compose/install/)**.
+*   **(Optional) NVIDIA GPU:** For a massive performance boost, you must have an NVIDIA GPU and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) installed on your system.
 
-_A GPU is recommended for the best AI performance but is not required._
-
-### Installation
+### Installation & Launch
 
 1.  **Clone the repository:**
     ```bash
@@ -102,20 +103,52 @@ _A GPU is recommended for the best AI performance but is not required._
     cd asura
     ```
 
-2.  **Build and run the application:**
+2.  **(Optional) Enable GPU Acceleration:**
+    Asura works on your CPU by default. If you have a compatible NVIDIA GPU, enable hardware acceleration by renaming one file.
+    *   In **Windows Command Prompt**: `rename compose.override.yml compose.override.yml.bak` (This is just an example, the file name might be different in your repo)
+    *   In **macOS or Linux Terminal**: `mv compose.override.yml.example compose.override.yml`
+
+3.  **Build and Run Asura:**
+    This single command builds all the necessary Docker images and starts the application.
     ```bash
     docker-compose up --build -d
     ```
-    > **Note:** The first time you run this, Ollama will download the `codellama:7b` model (~4GB). This may take several minutes depending on your internet connection. Subsequent startups will be much faster.
+    > **First-Time Setup Note:** The initial build can take a significant amount of time (10-30 minutes depending on your internet and machine). It has to download the base Python image, install a full TeX Live distribution (~5GB), and then download the `codellama:7b` AI model (~4GB). Subsequent startups will be much faster.
 
-3.  **Open Asura:**
-    Once the build is complete, navigate to **`http://127.0.0.1:8080`** in your browser.
+4.  **Access Asura:**
+    Once the startup process is complete (you can monitor progress with `docker-compose logs -f`), navigate to **`http://127.0.0.1:8080`** in your web browser.
+
+### Troubleshooting
+
+If you encounter errors after making changes or pulling updates, your Docker cache may be causing issues. To force a complete, clean rebuild, run the following commands:
+
+1.  **Stop and remove everything:**
+    ```bash
+    docker-compose down -v
+    ```
+2.  **Clean up Docker system cache (optional but recommended):**
+    ```bash
+    docker system prune -af
+    ```
+3.  **Rebuild from scratch:**
+    ```bash
+    docker-compose up --build -d
+    ```
+
+### Managing Asura
+
+*   **To view the application logs:** `docker-compose logs -f`
+*   **To stop the application:** `docker-compose down`
 
 ---
 
-## 🙌 Contributing
+## 🙌 Contributing & Contact
 
 Asura is a source-available project, and contributions are welcome! Feel free to open an issue to report a bug, suggest a feature, or create a pull request.
+
+-   **Creator:** Armaan Sidana
+-   **LinkedIn:** [https://www.linkedin.com/in/armaan-sidana/](https://www.linkedin.com/in/armaan-sidana/)
+-   **GitHub Issues:** [https://github.com/armaansidana2003/asura/issues](https://github.com/armaansidana2003/asura/issues)
 
 ## 📄 License
 

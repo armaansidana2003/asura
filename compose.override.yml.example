@@ -1,0 +1,14 @@
+# This is an optional file to enable GPU acceleration for users with compatible hardware.
+# To activate, rename this file to exactly 'compose.override.yml'.
+# Docker Compose will then automatically merge this with the base docker-compose.yml file.
+
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            # For NVIDIA GPUs: Requires the NVIDIA Container Toolkit to be installed on the host.
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]
